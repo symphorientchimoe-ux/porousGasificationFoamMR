@@ -1,0 +1,9 @@
+L25_149rb (09/12/2026, révision ECM, bilan carbone par processus) : copie exacte de L25_149 (149 kg/m2h, couvercle,
+maille de 2,5 mm, mélange de pore, état de départ à 60 s identique), avec la seule option reactionBalance on
+dans constant/fluidZone/pyrolysisProperties.
+L'option écrit dans postProcessing/bilanReactions/<départ>/reactions.dat les intégrales sur le volume des taux
+de la chimie du solide par espèce (RRs solides, RRg gaz), moyennées sur chaque seconde simulée (kg/s, coin de 5°).
+Elle ne change pas le calcul : les vitesses de passage doivent reproduire L25_149 (T5 795,2 s ; T1 3978,3 s).
+Les taux de chaque réaction (séchage, pyrolyse, C+O2, 2C+O2, C+CO2, C+H2O) se déduisent par inversion des
+stœchiométries massiques fixes (constant/fluidZone/chemistryProperties).
+Arrêt 420 s après le passage à 600 °C de la colonne 3 (T1), endTime 9000. bilanPostes + coupes comme L25_149.

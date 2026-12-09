@@ -411,6 +411,102 @@ void volPyrolysis::calculateMassTransfer()
     }
 }
 
+void volPyrolysis::initReactionBalance()
+{
+    reactionBalance_ =
+        coeffs().lookupOrDefault<Switch>("reactionBalance", false);
+    reactionBalanceInterval_ =
+        coeffs().lookupOrDefault<scalar>("reactionBalanceInterval", 1.0);
+    reactionBalanceDuration_ = 0;
+    reactionBalanceAcc_.setSize(0);
+
+    if (!reactionBalance_)
+    {
+        return;
+    }
+
+    if (reactionBalanceInterval_ <= 0)
+    {
+        FatalErrorInFunction
+            << "reactionBalanceInterval must be > 0" << exit(FatalError);
+    }
+
+    const label nGas = solidChemistry_->gasTable().size();
+    reactionBalanceAcc_.setSize(Ys_.size() + nGas, 0.0);
+
+    if (Pstream::master())
+    {
+        const fileName d
+        (
+            time_.rootPath()/time_.globalCaseName()/"postProcessing"
+           /"bilanReactions"/time_.timeName()
+        );
+        mkDir(d);
+        reactionBalanceFile_.reset(new OFstream(d/"reactions.dat"));
+        OFstream& os = reactionBalanceFile_();
+        os.precision(12);
+        os  << "# volume integrals of the solid-chemistry rates, mean over"
+            << " each interval [kg/s] ; RRs < 0 = solid consumed,"
+            << " RRg > 0 = gas released" << nl
+            << "# t duree";
+        forAll(Ys_, i)
+        {
+            os << " RRs_" << Ys_[i].name();
+        }
+        for (label i = 0; i < nGas; ++i)
+        {
+            os << " RRg_" << solidChemistry_->gasTable()[i];
+        }
+        os << endl;
+    }
+
+    Info<< "volPyrolysis : reactionBalance on, interval "
+        << reactionBalanceInterval_ << " s" << endl;
+}
+
+
+void volPyrolysis::writeReactionBalance()
+{
+    if (!reactionBalance_)
+    {
+        return;
+    }
+
+    const scalar dt = time_.deltaTValue();
+    const scalarField& V = mesh_.V().field();
+    const label nS = Ys_.size();
+    const label nGas = solidChemistry_->gasTable().size();
+
+    for (label i = 0; i < nS; ++i)
+    {
+        const tmp<volScalarField> tR(solidChemistry_->RRs(i));
+        reactionBalanceAcc_[i] += gSum(V*tR().primitiveField())*dt;
+    }
+    for (label i = 0; i < nGas; ++i)
+    {
+        const tmp<volScalarField> tR(solidChemistry_->RRg(i));
+        reactionBalanceAcc_[nS + i] += gSum(V*tR().primitiveField())*dt;
+    }
+    reactionBalanceDuration_ += dt;
+
+    if (reactionBalanceDuration_ >= reactionBalanceInterval_ - 1e-9)
+    {
+        if (Pstream::master())
+        {
+            OFstream& os = reactionBalanceFile_();
+            os << time_.value() << " " << reactionBalanceDuration_;
+            forAll(reactionBalanceAcc_, i)
+            {
+                os << " " << reactionBalanceAcc_[i]/reactionBalanceDuration_;
+            }
+            os << endl;
+        }
+        reactionBalanceAcc_ = 0.0;
+        reactionBalanceDuration_ = 0;
+    }
+}
+
+
 // * * * * * * * * * * * * * * * * Constructors  * * * * * * * * * * * * * * //
 
 volPyrolysis::volPyrolysis
@@ -831,6 +927,9 @@ volPyrolysis::volPyrolysis
 
     // Bed collapse (2026-09-26) : opt-in, no-op when bedCollapse off.
     initBedCollapse();
+
+    // Reaction balance (2026-12-09) : opt-in, no-op when off.
+    initReactionBalance();
 }
 
 volPyrolysis::volPyrolysis
@@ -1217,6 +1316,9 @@ volPyrolysis::volPyrolysis
 
     // Bed collapse (2026-09-26) : opt-in, no-op when bedCollapse off.
     initBedCollapse();
+
+    // Reaction balance (2026-12-09) : opt-in, no-op when off.
+    initReactionBalance();
 }
 
 // * * * * * * * * * * * * * * * * Destructor  * * * * * * * * * * * * * * * //
@@ -1489,6 +1591,8 @@ void volPyrolysis::evolveRegion()
     }
 
     calculateMassTransfer();
+
+    writeReactionBalance();
 
     info();
 }

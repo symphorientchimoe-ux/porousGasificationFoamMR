@@ -39,6 +39,7 @@ SourceFiles
 #include "HGSSolidThermo.H"
 #include "BasicSolidChemistryModel.H"
 #include "cellSet.H"
+#include "OFstream.H"
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 namespace Foam
@@ -266,8 +267,29 @@ protected:
         scalarField slotZhi_;
         scalarField slotV_;
 
+    // Reaction balance (2026-12-09, article ECM, bilan carbone par
+    // processus). OPT-IN : pyrolysisCoeffs { reactionBalance on; }.
+    // Volume integrals of the step-averaged solid-chemistry rates RRs(i)
+    // and RRg(i) (the ones used in the Ys equations and gas sources),
+    // accumulated with dt at every step and written as their mean over
+    // each reactionBalanceInterval [s] to
+    // postProcessing/bilanReactions/<start time>/reactions.dat (kg/s).
+    // Off (default) : nothing is computed, results are unchanged.
+
+        Switch reactionBalance_;
+        scalar reactionBalanceInterval_;
+        scalarField reactionBalanceAcc_;
+        scalar reactionBalanceDuration_;
+        autoPtr<OFstream> reactionBalanceFile_;
+
 
     // Protected member functions
+
+        //- Read the reactionBalance option (called by the constructors)
+        void initReactionBalance();
+
+        //- Accumulate and write the reaction balance (every time step)
+        void writeReactionBalance();
 
         //- Read control parameters
         bool read();
