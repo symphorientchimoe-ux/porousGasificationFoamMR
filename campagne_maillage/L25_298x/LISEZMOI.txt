@@ -1,0 +1,6 @@
+L25_298x (10/12/2026, revision ECM) : prolongation de L25_298 au-dela de T1 + 420 s pour le combustible restant en fin d'IPS
+(definition du manuscrit : masse du lit quand T0 atteint 200 C).
+Etat de depart : archive finale de L25_298 (passe 33, run 46646926483, t = 3166,27 s, etat termine), dossiers processor*/3166.27135868718.
+Seuls changements : ARRET « 2 60 » (60 s apres le passage de T0 a 600 C) au lieu de « 3 420 », endTime 3900 (garde).
+Historique des sondes avant 3166 s : sur le disque externe (archives L25_298) ; postProcessing non repris ici.
+Reference L25_298 : T5 605,8 s, T4 1150,4 s, T3 1680,4 s, T2 2212,9 s, T1 2744,0 s.
