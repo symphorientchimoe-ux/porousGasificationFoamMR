@@ -1,0 +1,4 @@
+L25_149s_ep (10/12/2026, revision ECM, commentaire majeur 5) : copie exacte de L25_149 (maille 2,5 mm, poreScale, 149 kg/m2h, couvercle, etat a 60 s, arret T1+420 s),
+UN SEUL changement : porosite initiale du lit 0.38 -> 0.418 (+10 %), granule inchange, masse chargee x0.9387 ; SAV (2 transferts), as, champs porosityF/porosityF0/phiS0/CONVvol/as de l'etat a 60 s mis a l'echelle par f = (1-eps')/0,62 = 0.9387.
+Reference L25_149 : T5 a 795,2 s, T1 a 3978,3 s ; IFS 3,77 mm/min, BR 139,3 kg/m2h, BR/IR 0,854, ER 0,211.
+Genere par campagne_maillage/creer_sensibilite_L25.py.

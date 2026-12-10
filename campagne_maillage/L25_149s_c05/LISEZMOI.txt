@@ -1,0 +1,4 @@
+L25_149s_c05 (10/12/2026, revision ECM, commentaire majeur 5) : copie exacte de L25_149 (maille 2,5 mm, poreScale, 149 kg/m2h, couvercle, etat a 60 s, arret T1+420 s),
+UN SEUL changement : facteur pre-exponentiel des deux oxydations du char (C+O2->CO2, C+0,5O2->CO) x0.5 (rapport CO/CO2 d'Arthur conserve) ; Boudouard et gaz a l'eau inchanges.
+Reference L25_149 : T5 a 795,2 s, T1 a 3978,3 s ; IFS 3,77 mm/min, BR 139,3 kg/m2h, BR/IR 0,854, ER 0,211.
+Genere par campagne_maillage/creer_sensibilite_L25.py.

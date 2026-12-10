@@ -1,0 +1,4 @@
+L25_149s_t2 (10/12/2026, revision ECM, commentaire majeur 5) : copie exacte de L25_149 (maille 2,5 mm, poreScale, 149 kg/m2h, couvercle, etat a 60 s, arret T1+420 s),
+UN SEUL changement : coefficients de transfert gaz-solide x2 : h chaleur (44,7 W/m2/K) et h matiere (0,0748 m/s), champ CONVvol de l'etat a 60 s idem.
+Reference L25_149 : T5 a 795,2 s, T1 a 3978,3 s ; IFS 3,77 mm/min, BR 139,3 kg/m2h, BR/IR 0,854, ER 0,211.
+Genere par campagne_maillage/creer_sensibilite_L25.py.
