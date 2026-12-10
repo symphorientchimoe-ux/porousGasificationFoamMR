@@ -1,0 +1,7 @@
+V13jB_149 (10/12/2026) : sensibilité à la paroi. Copie exacte de V13j_149 (état à 65 s, mêmes sources ref v1.3) ; seule
+différence : constant/solidZone/thermophysicalProperties, béton réfractaire dense kappa 1.5 W/m/K, rho 2300 kg/m3,
+cp 1000 J/kg/K (base 1.0 / 2050 / 960). Borne haute de l'effusivité du garnissage (x1,33).
+Motif : Kim et al. 2016 (sect. 2.2) donnent un garnissage réfractaire de 50 mm sans en préciser le matériau ; la paroi
+absorbe ~2,4 kW au lit dans V13j_149 vers 2630 s, du même ordre que le déficit de chaleur au front (~0,8 kW)
+(V13_charbon_froid_chaleur_pyrolyse_2026-12-09.md). À comparer à V13j_149 et V13jF_149 (vitesse du front, T1+420 s).
+Arrêt T1 + 420 s, endTime 9000.
