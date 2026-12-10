@@ -61,3 +61,25 @@ def champ_interne(path):
     i = txt.index("internalField")
     _, c = _corps_liste(txt, i)
     return list(map(float, c.split()))
+
+
+def volumes(d):
+    """Volumes des cellules par le theoreme de la divergence (faces decoupees en triangles autour de leur centre)."""
+    P, F = points(d), faces(d)
+    own, nei = labels(Path(d, "owner")), labels(Path(d, "neighbour"))
+    nc = max(own) + 1
+    v = [0.0] * nc
+    for fi, f in enumerate(F):
+        c = [sum(P[p][a] for p in f) / len(f) for a in range(3)]
+        s = 0.0
+        for k in range(len(f)):
+            a, b = P[f[k]], P[f[(k + 1) % len(f)]]
+            # (1/6) * c . ((a-c) x (b-c)) somme sur les triangles = (1/3) * flux de x
+            ax, ay, az = a[0] - c[0], a[1] - c[1], a[2] - c[2]
+            bx, by, bz = b[0] - c[0], b[1] - c[1], b[2] - c[2]
+            nx, ny, nz = ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx
+            s += (c[0] * nx + c[1] * ny + c[2] * nz) / 6.0
+        v[own[fi]] += s
+        if fi < len(nei):
+            v[nei[fi]] -= s
+    return v
