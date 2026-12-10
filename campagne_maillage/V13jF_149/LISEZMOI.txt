@@ -5,3 +5,8 @@ Motif : Kim et al. 2016 (sect. 2.2) donnent un garnissage réfractaire de 50 mm 
 absorbe ~2,4 kW au lit dans V13j_149 vers 2630 s, du même ordre que le déficit de chaleur au front (~0,8 kW)
 (V13_charbon_froid_chaleur_pyrolyse_2026-12-09.md). À comparer à V13j_149 et V13jB_149 (vitesse du front, T1+420 s).
 Arrêt T1 + 420 s, endTime 9000.
+---
+10/12/2026 : la reprise directe à 65 s avec kappa 0.1 plante au 2e pas (NaN dans l'équation e du solide, puis
+FPE dans hePsiThermo::calculate), sur GitHub comme sur Lem (v1.3). kappa 0.12, 0.15, 0.2, 0.3 passent ; maxCo 0.2 ne suffit pas.
+Rampe adoptée (Lem, job 6554757, v1.3 32cb6b8) : kappa 0.3 de 65 à 65.05 s, puis 0.1 de 65.05 à 65.15 s sans erreur.
+processor*/65.15 = état après la rampe (reprise GitHub depuis 65.15, startFrom latestTime) ; processor*/65 conservé.
