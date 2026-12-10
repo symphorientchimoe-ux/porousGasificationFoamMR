@@ -1,0 +1,15 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Version:  8
+\*---------------------------------------------------------------------------*/
+FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
+// Exécuté après splitMeshRegions (topoSet -region fluidZone).
+actions
+(
+    { name igniterZone; type cellSet; action new; source boxToCell; sourceInfo { box (-0.001 -0.02 0.1900) (0.101 0.02 0.2000); } }   // surface du charbon allumée (sect. 2.3)
+    { name plenum;      type cellSet; action new; source boxToCell; sourceInfo { box (-0.001 -0.02 -0.001) (0.101 0.02 0.1); } }
+    { name biomass_bed; type cellSet; action new; source boxToCell; sourceInfo { box (-0.001 -0.02 0.1) (0.101 0.02 0.9); } }
+    { name charcoal;    type cellSet; action new; source boxToCell; sourceInfo { box (-0.001 -0.02 0.1) (0.101 0.02 0.2); } }
+    { name gas_zone;    type cellSet; action new; source boxToCell; sourceInfo { box (-0.001 -0.02 0.9) (0.101 0.02 1.101); } }
+);

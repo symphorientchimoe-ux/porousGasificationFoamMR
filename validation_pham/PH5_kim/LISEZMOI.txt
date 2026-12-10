@@ -1,0 +1,9 @@
+PH5_kim : validation sur Pham et al. 2018 (granulés de pin, air 0,022 kg/m2/s par le haut, front montant).
+Construit par validation_pham/construire_pham.py ; physique de campagne_maillage/V13j_149 (v1.3) sans réglage.
+Composition organique : {'CELL': 0.4516, 'GMSW': 0.2453, 'LIGC': 0.0402, 'LIGO': 0.2629}.
+Porosité du lit 0.4538 ; d_sv 7.83 mm ; débit (coin 5°) 9.5993e-06 kg/s.
+Hypothèses (non données par Pham) : espace libre 20 cm, laine rho 128 / cp 1000 / k 0,12, charbon de départ porosité 0.45,
+allumage 1000 K sur 1 cm pendant 300 s, acier du tube négligé.
+Cibles (pin, zone 25-45 cm) : vitesse du front 0,28 cm/min ; consommation 0,029 kg/m2/s daf ; char 18,6 % daf ; pic ~720 °C ;
+épaisseur du front 5,7 cm ; ER 0,14.
+Préparation : bash ../preparer.sh PH5_kim (conteneur OpenFOAM 8).

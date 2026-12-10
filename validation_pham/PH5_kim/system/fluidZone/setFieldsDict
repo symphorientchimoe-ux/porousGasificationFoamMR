@@ -1,0 +1,58 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Version:  8
+\*---------------------------------------------------------------------------*/
+FoamFile { version 2.0; format ascii; class dictionary; object setFieldsDict; }
+// Granulés de pin (Table 1) : humidité 0.07 (wb), cendres 0.0028 (db) -> Yash 0.00260, organique 0.92740.
+// Porosité du lit = 1 - rho_lit/rho_solide = 1 - 657/1202.8 = 0.4538
+//   (rho_solide = mélange harmonique du solveur : eau 1000, organique 1220, cendres 2162 kg/m3).
+// Couche de charbon de départ (sect. 2.3) : CHAR, porosité 0.45 (HYPOTHÈSE), cendres 1,5 % (Table 4, char produit).
+defaultFieldValues
+(
+    volScalarFieldValue Ts          300
+    volScalarFieldValue porosityF   1
+    volScalarFieldValue porosityF0  1
+    volScalarFieldValue Ymoisture   0
+    volScalarFieldValue Yash        0
+    volScalarFieldValue YCELL      0
+    volScalarFieldValue YGMSW      0
+    volScalarFieldValue YLIGC      0
+    volScalarFieldValue YLIGH      0
+    volScalarFieldValue YLIGO      0
+    volScalarFieldValue YCHAR      0
+);
+regions
+(
+    zoneToCell
+    {
+        name    biomass_bed;
+        fieldValues
+        (
+            volScalarFieldValue porosityF   0.45379
+            volScalarFieldValue porosityF0  0.45379
+            volScalarFieldValue Ymoisture   0.07000
+            volScalarFieldValue Yash        0.00260
+            volScalarFieldValue YCELL      0.418812
+            volScalarFieldValue YGMSW      0.227490
+            volScalarFieldValue YLIGC      0.037281
+            volScalarFieldValue YLIGO      0.243812
+        );
+    }
+    cellToCell
+    {
+        set     charcoal;
+        fieldValues
+        (
+            volScalarFieldValue porosityF   0.45
+            volScalarFieldValue porosityF0  0.45
+            volScalarFieldValue Ymoisture   0
+            volScalarFieldValue Yash        0.015
+            volScalarFieldValue YCHAR       0.985
+            volScalarFieldValue YCELL      0
+            volScalarFieldValue YGMSW      0
+            volScalarFieldValue YLIGC      0
+            volScalarFieldValue YLIGO      0
+        );
+    }
+);

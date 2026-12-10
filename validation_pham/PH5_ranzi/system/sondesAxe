@@ -1,0 +1,18 @@
+// 2026-10-13 agent oscillations : sondes de maille sur l'axe, une par rangee de 5 mm (maillage raffine), toutes les 1 s (diagnostic).
+probesAxe
+{
+    type            probes;
+    libs            ("libsampling.so");
+    region          fluidZone;
+    writeControl    runTime;
+    writeInterval   1;
+    fields          (T Ts O2 CO C6H5OH Yfuel Ychar porosityF);
+    probeLocations
+    (
+        (0.002 0 0.250)
+        (0.002 0 0.350)
+        (0.002 0 0.450)
+        (0.002 0 0.550)
+        (0.002 0 0.650)
+    );
+}
