@@ -1,0 +1,4 @@
+L25_149w_iso (12/12/2026, reecriture ECM sur maille convergee) : copie exacte de L25_149 (maille 2,5 mm, poreScale, couvercle, etat a 60 s, arret T1 + 420 s),
+UN SEUL changement : refractaire isolant dans solidZone/thermophysicalProperties : kappa 1,0 -> 0,15 W/m/K, rho 2050 -> 600 kg/m3, Cv 960 -> 1000 J/kg/K (valeurs typiques, HYPOTHESE).
+Remplace W149iso (maille 5 mm, ancien melange EDM ; archives perdues).
+Genere par campagne_maillage/creer_cas_ecm_L25.py.

@@ -1,0 +1,4 @@
+L25_149m05 (12/12/2026, reecriture ECM sur maille convergee) : copie exacte de L25_149 (maille 2,5 mm, poreScale, couvercle, etat a 60 s, arret T1 + 420 s),
+UN SEUL changement : dp de laminarEDM 6,82e-3 -> 13.64e-3 m, soit frequence x0,5 (terme convectif ; terme visqueux x0,25). Ce dp ne sert qu'au melange (pas a la physique du lit).
+Remplace P5_m05 / P5_m2 (maille 5 mm, ancien melange EDM ; archives perdues).
+Genere par campagne_maillage/creer_cas_ecm_L25.py.

@@ -1,0 +1,4 @@
+L25_149g_wgstar (12/12/2026, reecriture ECM sur maille convergee) : copie exacte de L25_149 (maille 2,5 mm, poreScale, couvercle, etat a 60 s, arret T1 + 420 s),
+UN SEUL changement : gaz a l'eau scinde (WGSf Jones-Lindstedt, WGSr Wang) et craquage du goudron (Boroson 1989, proportionnel a [H2O]) dans fluidZone/chemistryProperties et combustionProperties.
+Remplace G149wgstarS (maille 5 mm, ancien melange EDM ; archives perdues).
+Genere par campagne_maillage/creer_cas_ecm_L25.py.

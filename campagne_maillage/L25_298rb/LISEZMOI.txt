@@ -1,0 +1,4 @@
+L25_298rb (12/12/2026, reecriture ECM sur maille convergee) : copie exacte de L25_298 (maille 2,5 mm, poreScale, couvercle, etat a 60 s, arret T1 + 420 s),
+UN SEUL changement : reactionBalance on dans fluidZone/pyrolysisProperties (bilan carbone par processus, comme L25_149rb) ; sorties coupes et bilanPostes ajoutees. Doit reproduire L25_298 : T5 605,8 s, T1 2744,0 s.
+Remplace rien (nouveau) ; complete L25_149rb (maille 5 mm, ancien melange EDM ; archives perdues).
+Genere par campagne_maillage/creer_cas_ecm_L25.py.
