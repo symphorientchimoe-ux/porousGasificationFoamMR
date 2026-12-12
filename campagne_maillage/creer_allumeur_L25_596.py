@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cree L25_596i2 (allumeur 20 mm) et L25_596i3 (allumeur 30 mm) a partir de L25_596 (allumeur 40 mm).
+"""Cree L25_596i2 (allumeur 20 mm), L25_596i3 (allumeur 30 mm) et L25_596i1 (allumeur 10 mm) a partir de L25_596 (allumeur 40 mm).
 
 But (revision ECM, 10/12/2026) : verifier sur la maille de 2,5 mm avec poreScale si un allumeur de 20 ou 30 mm
 allume le lit a 596 kg/m2h. F596_ign2r_M25 (2,5 mm, sources 1.0, ancien melange) allume avec 20 mm, alors que les
@@ -103,6 +103,10 @@ def creer(nom, zb):
         f"(F596_ign2r_M25, 2,5 mm sources 1.0 : T5 442,1 s, T4 880,6 s avec 20 mm ; L25_596 40 mm : reference)\n")
 
 
+CAS = {"L25_596i2": 0.380, "L25_596i3": 0.370,
+       "L25_596i1": 0.390}   # 12/12/2026 : allumeur de 10 mm, lance apres l'allumage de L25_596i2 (T5 416,3 s)
+
 if __name__ == "__main__":
-    creer("L25_596i2", 0.380)
-    creer("L25_596i3", 0.370)
+    # sans argument : i2 et i3 (comme le 10/12) ; sinon les cas nommes, ex. python3 creer_allumeur_L25_596.py L25_596i1
+    for nom in (sys.argv[1:] or ["L25_596i2", "L25_596i3"]):
+        creer(nom, CAS[nom])
