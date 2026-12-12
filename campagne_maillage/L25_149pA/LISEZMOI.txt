@@ -1,0 +1,4 @@
+L25_149pA (12/12/2026, reecriture ECM sur maille convergee, §5.4) : copie de L25_149 (maille 2,5 mm, poreScale, 149 kg/m2h, couvercle, etat a 60 s, arret T1 + 420 s).
+A LANCER AVEC LES SOURCES v1.3 (ref v1.3).
+Changement : cas A : retrecissement a nombre constant (shrinkingSphereCONV/ST, h constants), ergunLocalDp yes.
+Genere par campagne_maillage/creer_cas_particule_L25.py.
