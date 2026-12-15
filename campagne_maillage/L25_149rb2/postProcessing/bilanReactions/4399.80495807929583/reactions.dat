@@ -1,0 +1,2 @@
+# volume integrals of the solid-chemistry rates, mean over each interval [kg/s] ; RRs < 0 = solid consumed, RRg > 0 = gas released
+# t duree RRs_Ymoisture RRs_Yfuel RRs_Ychar RRs_Yash RRs_Yrefractory RRg_CO RRg_N2 RRg_O2 RRg_CO2 RRg_H2 RRg_CH4 RRg_H2O RRg_C6H5OH

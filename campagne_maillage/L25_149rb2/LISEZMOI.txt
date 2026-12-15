@@ -1,0 +1,6 @@
+L25_149rb2 (15/12/2026, révision ECM) : prolongation de L25_149rb (149 kg/m2h, couvercle, maille 2,5 mm, mélange de pore,
+reactionBalance on), terminé le 15/12 à t = 4 400,3 s (arrêt à T1 + 420 s, T1 = 3 978,5 s). État de départ : dernier
+instant de L25_149rb (processor0/1, 4400.27684628385), artefact du run 49472166338. Seul changement : ARRET = « 3 1200 »
+(arrêt 1 200 s après le passage de T1 à 600 °C, soit vers 5 180 s), pour obtenir le combustible restant quand T0 atteint
+200 °C (définition du §3.2). postProcessing/probesKim_fluid, bilanReactions et bilanPostes recopiés pour que le jalon
+retrouve le passage de T1 et que les bilans restent continus.
