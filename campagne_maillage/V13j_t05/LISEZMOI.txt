@@ -1,0 +1,4 @@
+V13j_t05 (17/12/2026, echelle d'ingredients v1.3, prochain article) : copie exacte de V13j_149 (v1.3, CRECK + melange de pore + A + C, chaleur coherente 231 kJ/kg, 149 kg/m2h, couvercle, etat a 65 s),
+UN SEUL changement : coefficients de transfert gaz-solide x0,5 : h chaleur (44,7 W/m2/K) et h matiere (0,0748 m/s), champ CONVvol de l'etat a 65 s idem. Analogue v1.1 : L25_149s_t05 (front -4 %).
+Arret a T4 + 60 s (ARRET « 6 60 ») : intervalle T5 -> T4 seulement. Reference V13j_149 : T5 746,1 s, T4 1482 s (736 s) ; Kim 2016 : 880 s.
+Genere par campagne_maillage/creer_echelle_V13.py.
