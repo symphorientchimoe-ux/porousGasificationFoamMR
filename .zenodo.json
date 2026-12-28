@@ -1,0 +1,29 @@
+{
+  "title": "porousGasificationFoamMR 1.1 with pore-scale mixing: solver and input files for a counter-current wood-pellet bed",
+  "upload_type": "software",
+  "version": "v1.1-ecm.1",
+  "access_right": "open",
+  "license": "gpl-3.0-or-later",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Kemle Tchimoe, Symphorien",
+      "affiliation": "National Committee for Development of Technologies (CNDT), Yaoundé, Cameroon; University of Yaoundé I, Cameroon"
+    }
+  ],
+  "description": "<p>OpenFOAM-8 solver for the thermochemical conversion of a fixed bed of solid fuel inside a refractory-lined reactor, with a pore-scale mixing frequency for the gas-phase reactions, and input files of the simulations of the wood-pellet experiments of Kim et al. (Waste Management 49, 2016) at 149, 298 and 596 kg m<sup>-2</sup> h<sup>-1</sup> on a converged 2.5 mm mesh.</p><p>The solver is derived from porousGasificationFoam (P.J. Żuk et al., Comput. Phys. Commun. 278 (2022) 108407) and is distributed under the GNU General Public License v3 or later.</p>",
+  "keywords": [
+    "OpenFOAM",
+    "fixed-bed combustion",
+    "biomass",
+    "wood pellets",
+    "CFD"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.cpc.2022.108407",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    }
+  ]
+}

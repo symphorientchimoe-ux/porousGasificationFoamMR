@@ -6,6 +6,7 @@ What this version adds:
 
 - a second mesh region (`solidZone`, the refractory wall) solved by conduction and coupled to the gas region (`fluidZone`) by conjugate temperature and Marshak radiative boundary conditions;
 - a laminar eddy-dissipation combustion model, `laminarEDM`, in which the resolved strain rate replaces the turbulent dissipation frequency;
+- an optional pore-scale mixing frequency for `laminarEDM`, |U|/(eps dp) + nu/dp², which contains no velocity gradient and makes the computed front speed independent of the mesh;
 - an Ergun bed resistance recomputed at every time step from the local porosity (viscous term, and optionally the inertial term);
 - an opt-in, mass-conserving bed-collapse remap (Yang's shrinkage law);
 - extra time-step criteria (refractory diffusion number, radiative, gas-exchange, velocity-growth and gas heat-release limits);
@@ -60,6 +61,8 @@ Unless stated otherwise, a feature is off, or reproduces the behaviour of porous
 |---|---|---|
 | Laminar EDM combustion | `constant/fluidZone/combustionProperties` | `combustionModel laminarEDM<psiReactionThermo>;` coefficients in `laminarEDMCoeffs`: `A` (4), `B` (0.5), `oxidant`, `reactions` (required) |
 | Porosity-weighted realizability cap of laminarEDM | `laminarEDMCoeffs` | `porosityWeightedCap` (no) |
+| Pore-scale mixing inside the bed | `laminarEDMCoeffs` | `mixing poreScale;` (`strainRate`), with `dp` the particle diameter and `epsBed` (0.99) |
+| Output of the solid reaction rates by species | `pyrolysisCoeffs` | `reactionBalance` (false), `reactionBalanceInterval` (1 s) |
 | Ergun resistance from the local porosity | cellZone `biomass_bed`; `system/controlDict` | always on if the zone exists; `ergunDp` particle diameter (0.05 m) |
 | Inertial Ergun term | `system/controlDict` | `ergunInertialEps` (no); then set `forchheimerCoeff 0` in `constant/fluidZone/porosityProperties` |
 | Kinetic energy update after the pressure correction | `system/controlDict` | `updateK` (no) |
@@ -76,11 +79,11 @@ The defaults and the dictionaries above were checked against the `lookupOrDefaul
 
 ## Test cases
 
-See `tutorials/README.md`. [[TO DO: add the cases and their reference outputs]]
+See `tutorials/README.md`. The input files of the runs on the converged 2.5 mm mesh (series L25) are in `campagne_maillage/` (see `campagne_maillage/LISEZMOI.md`, in French); each case folder has its own `LISEZMOI.txt`. The runs L25_149pA, pB and pC (particle-scale models) need the sources of the branch `v1.3` of this repository.
 
 ## Citing
 
-If you use this solver, please cite the accompanying article [[TO DO: reference once published]] and the original porousGasificationFoam paper: P.J. Żuk, B. Tużnik, T. Rymarz, K. Kwiatkowski, M. Dudyński, F.C.C. Galeazzo, G.C. Krieger Filho, OpenFOAM solver for thermal and chemical conversion in porous media, Comput. Phys. Commun. 278 (2022) 108407, https://doi.org/10.1016/j.cpc.2022.108407.
+If you use this solver, please cite this archive, the accompanying article (S. Kemle Tchimoe et al., submitted to Comput. Phys. Commun.) and the original porousGasificationFoam paper: P.J. Żuk, B. Tużnik, T. Rymarz, K. Kwiatkowski, M. Dudyński, F.C.C. Galeazzo, G.C. Krieger Filho, OpenFOAM solver for thermal and chemical conversion in porous media, Comput. Phys. Commun. 278 (2022) 108407, https://doi.org/10.1016/j.cpc.2022.108407.
 
 ## Licence
 
