@@ -1,0 +1,3 @@
+L25_596z20 (29/12/2026, evaluations ECM du 28/12) : 596 kg/m2h, 2,5 mm, poreScale, allumeur de 20 mm calcule DEPUIS t = 0.
+0-60 s : allumeur 800 K, haut ouvert ; puis couvercle et 1000 K jusqu'a 300 s (ETAPE_SUIVANTE.py). Proprietes, maillage et debit de L25_596.
+Arret T1 + 420 s, ou 2400 s sans allumage. Genere par campagne_maillage/creer_allumeur_t0_L25.py.

@@ -147,6 +147,16 @@ echo ">> dernier temps écrit : $LAST / $END -> $(cat ETAT)"
 python3 "$HERE/bilan_cas.py" . > bilan.txt 2>&1 || true
 cat bilan.txt
 
+# 2026-12-29 : calcul en deux étapes (facultatif). Si l'étape est terminée et que le cas contient ETAPE_SUIVANTE.py,
+# ce script prépare l'étape suivante dans le dossier du cas ; le passage suivant repart du dernier temps écrit.
+if [ "$(cat ETAT)" = termine ] && [ -f ETAPE_SUIVANTE.py ]; then
+    if python3 ETAPE_SUIVANTE.py; then
+        mv ETAPE_SUIVANTE.py ETAPE_FAITE.py; echo a_reprendre > ETAT
+    else
+        echo "ETAPE_SUIVANTE.py : échec"; echo erreur > ETAT
+    fi
+fi
+
 # archive légère pour la reprise : seul le dernier temps écrit est gardé (0/ à la racine aussi)
 if [ -n "$ARCHIVE" ]; then
     shopt -s nullglob

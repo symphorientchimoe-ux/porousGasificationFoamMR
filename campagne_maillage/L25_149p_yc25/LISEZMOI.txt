@@ -1,0 +1,4 @@
+L25_149p_yc25 (29/12/2026, evaluations ECM du 28/12) : copie exacte de L25_149rb (149 kg/m2h, couvercle, 2,5 mm,
+melange de pore, etat a 60 s, bilans, arret T1 + 420 s). UN SEUL changement : rendement en char 20 -> 25 kg/100 kg, repartition des volatils bouclant C, H, O.
+Reference L25_149rb : T5 796,0 s ; T1 3978,5 s ; IFS 3,77 mm/min ; BR 139,4 kg/m2h ; BR/IR 0,83.
+Genere par campagne_maillage/creer_sensibilite_pyrolyse_L25.py.
