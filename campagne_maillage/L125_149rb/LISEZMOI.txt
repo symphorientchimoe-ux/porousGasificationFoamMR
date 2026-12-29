@@ -1,0 +1,4 @@
+L125_149rb (29/12/2026, evaluations ECM du 28/12) : 149 kg/m2h, 1,25 mm (240 couches), couvercle, melange de pore, bilans
+(bilanPostes, reactionBalance, coupes). P125 avec le couvercle de L25_149rb ; etat a 60 s et proprietes identiques.
+Arret T3 + 60 s : comparer T5-T4, T4-T3, BR, gaz et bilans a L25_149rb sur la fenetre T5-T3.
+Genere par campagne_maillage/creer_revision2_L25.py.

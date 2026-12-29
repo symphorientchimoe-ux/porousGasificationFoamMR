@@ -1,0 +1,3 @@
+L25_149k40 (29/12/2026, evaluations ECM du 28/12) : copie exacte de L25_149rb. UN SEUL changement : collapseInterval 20 -> 40 s.
+Reference L25_149rb : T5 796,0 s ; T1 3978,5 s ; IFS 3,77 mm/min ; BR 139,4 kg/m2h.
+Genere par campagne_maillage/creer_revision2_L25.py.
