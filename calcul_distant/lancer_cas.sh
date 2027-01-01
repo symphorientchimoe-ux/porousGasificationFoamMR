@@ -80,7 +80,12 @@ fi
 
 # reprise exacte : temps et pas de temps écrits à 17 chiffres (uniform/time), noms de dossiers lisibles à la reprise
 foamDictionary system/controlDict -entry writePrecision -set 17 > /dev/null
-foamDictionary system/controlDict -entry timePrecision -set 12 > /dev/null
+# 2027-01-01 : au moins autant de chiffres que le nom du dernier dossier de temps. Avec 12 fixe, OpenFOAM cherchait
+# 93.4198681066 au lieu de 93.419868106552 (L25_596z20, passe 3) ; sa recherche automatique échoue pour certains nombres.
+if [ "$NP" -gt 1 ]; then TPDIR=processor0; else TPDIR=.; fi
+TPREC=$(ls -1 "$TPDIR" | grep -E '^[0-9]+(\.[0-9]+)?$' | sort -g | tail -1 | tr -d '.\n' | sed 's/^0*//' | wc -c)
+[ "$TPREC" -ge 12 ] || TPREC=12
+foamDictionary system/controlDict -entry timePrecision -set "$TPREC" > /dev/null
 foamDictionary system/controlDict -entry stopAt -set endTime > /dev/null
 [ -n "$ECRITURE" ] && foamDictionary system/controlDict -entry writeInterval -set "$ECRITURE" > /dev/null
 # arrêt propre : au prochain instant d'écriture après BUDGET s d'horloge, au plus tard à BUDGET_MAX s
